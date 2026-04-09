@@ -6,6 +6,7 @@ import 'package:flutter_gemma/flutter_gemma.dart';
 import 'package:record/record.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:whisper_flutter_new/whisper_flutter_new.dart';
+import 'config.dart';
 
 class AudioTestScreen extends StatefulWidget {
   const AudioTestScreen({super.key});
@@ -101,6 +102,7 @@ class _AudioTestScreenState extends State<AudioTestScreen> {
         fileType: ModelFileType.litertlm,
       ).fromNetwork(
         'https://huggingface.co/litert-community/gemma-4-E2B-it-litert-lm/resolve/main/gemma-4-E2B-it.litertlm',
+        token: huggingFaceToken,
       ).withProgress((progress) {
         setState(() {
           _downloadProgress = progress / 100;
